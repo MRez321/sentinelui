@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="reference-csrf-token-local" />
+  <title>Threat-Sentinel Console</title>
+  <meta name="description" content="Pure HTML, CSS, and vanilla JavaScript light-theme reference console covering Threat-Sentinel and IP-Sentinel APIs, rules, scoring, dynamic lists, query logs, response actions, and enrichment inspection." />
+  <meta property="og:title" content="Threat-Sentinel Console" />
+  <meta property="og:description" content="Pure HTML, CSS, and vanilla JavaScript light-theme reference console covering Threat-Sentinel and IP-Sentinel APIs, rules, scoring, dynamic lists, query logs, response actions, and enrichment inspection." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/sentinel.css" />
+</head>
+<body>
+  <div class="ts-shell">
+    <!-- Mobile sidebar backdrop -->
+    <div id="ts-sidebar-backdrop" class="ts-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="ts-sidebar" class="ts-sidebar" aria-label="Primary navigation">
+      <div class="ts-brand-row">
+        <a href="#overview" class="ts-brand-link" data-nav="overview">
+          <span class="ts-brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+          <span>Threat-Sentinel</span>
+        </a>
+      </div>
+
+      <nav class="ts-nav">
+        <div>
+          <p class="ts-nav-group-title">Monitor</p>
+          <div class="ts-nav-list">
+            <button type="button" class="ts-nav-item is-active" data-nav="overview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="ts-nav-item" data-nav="clients">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>Clients</span>
+              <span class="ts-nav-count" id="nav-count-clients">8</span>
+            </button>
+            <button type="button" class="ts-nav-item" data-nav="queries">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Query Log</span>
+              <span class="ts-nav-count" id="nav-count-events">22</span>
+            </button>
+            <button type="button" class="ts-nav-item" data-nav="alerts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Alerts &amp; Whitelist</span>
+              <span class="ts-nav-count" id="nav-count-alerts">4</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="ts-nav-group-title">Detection</p>
+          <div class="ts-nav-list">
+            <button type="button" class="ts-nav-item" data-nav="rules">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Rules</span>
+              <span class="ts-nav-count" id="nav-count-rules">5</span>
+            </button>
+            <button type="button" class="ts-nav-item" data-nav="scoring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Scoring</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="ts-nav-group-title">Intelligence</p>
+          <div class="ts-nav-list">
+            <button type="button" class="ts-nav-item" data-nav="lists">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Lists &amp; Dynamic</span>
+              <span class="ts-nav-count" id="nav-count-lists">6</span>
+            </button>
+            <button type="button" class="ts-nav-item" data-nav="sentinel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>IP-Sentinel</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="ts-nav-group-title">Operations</p>
+          <div class="ts-nav-list">
+            <button type="button" class="ts-nav-item" data-nav="responses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Responses</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="ts-sidebar-foot">
+        <div class="ts-sidebar-foot-row">
+          <span>Reference Mode</span>
+          <span class="ts-strong">Local Sandbox</span>
+        </div>
+        <div class="ts-sidebar-foot-row">
+          <span>Response Mode</span>
+          <span id="sidebar-response-mode" class="mono ts-state ts-state-muted">disabled</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="ts-main">
+      <!-- Top Bar Contract: Breadcrumb on left — 1 primary action on right -->
+      <header class="ts-topbar">
+        <div class="ts-topbar-left">
+          <button type="button" id="ts-menu-btn" class="ts-menu-btn" aria-label="Toggle navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="ts-breadcrumb">
+            <span>Threat-Sentinel</span>
+            <span aria-hidden="true">/</span>
+            <strong id="ts-breadcrumb-current">Overview</strong>
+          </div>
+        </div>
+        <div class="ts-topbar-right">
+          <button type="button" id="btn-open-api-drawer" class="ts-btn ts-btn-primary">
+            API Reference
+          </button>
+        </div>
+      </header>
+
+      <main class="ts-content">
+
+        <!-- ================================================================
+             VIEW 1: OVERVIEW
+             ================================================================ -->
+        <section id="view-overview" class="ts-view is-active" aria-labelledby="title-overview">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-overview" class="ts-page-title">Security Overview</h1>
+              <p class="ts-page-subtitle">Unified control surface for Threat-Sentinel behavioral detection, risk scoring, managed intelligence lists, and IP-Sentinel enrichment.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-run-analysis">Run Analysis Cycle</button>
+              <button type="button" class="ts-btn ts-btn-primary" data-nav-jump="rules">New Rule</button>
+            </div>
+          </div>
+
+          <div class="ts-meta-line">
+            <span>Reference UI built with plain HTML, CSS, and vanilla JS</span>
+            <span class="ts-meta-sep" aria-hidden="true">·</span>
+            <span>Proxy paths: <span class="mono">sentinel-api-proxy.lp</span> and <span class="mono">sentinel-proxy.lp</span></span>
+            <span class="ts-meta-sep" aria-hidden="true">·</span>
+            <span id="overview-last-cycle">Last cycle: ready</span>
+          </div>
+
+          <div id="overview-kpis" class="ts-kpi-strip"></div>
+
+          <div class="ts-panel">
+            <div class="ts-panel-head">
+              <div>
+                <h2 class="ts-panel-title">Client Risk Distribution</h2>
+                <p class="ts-panel-desc">Composite 0–1000 scores calculated from the active scoring revision thresholds.</p>
+              </div>
+              <button type="button" class="ts-btn-link" data-nav-jump="scoring">Adjust thresholds</button>
+            </div>
+            <div class="ts-panel-body" id="overview-risk-dist"></div>
+          </div>
+
+          <div class="ts-grid-sidebar-split ts-section-gap">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Open Alerts Requiring Review</h2>
+                  <p class="ts-panel-desc">Highest-priority client alerts emitted at or above alert threshold.</p>
+                </div>
+                <button type="button" class="ts-btn-link" data-nav-jump="alerts">View all alerts</button>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Summary</th>
+                      <th>Severity</th>
+                      <th class="is-right">Score</th>
+                      <th class="is-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-alerts-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Service Readiness</h2>
+                  <p class="ts-panel-desc">Backend layer status modeled on <span class="mono">/health/*</span> and <span class="mono">/management/status</span>.</p>
+                </div>
+              </div>
+              <div id="overview-health-list" class="ts-row-list"></div>
+            </div>
+          </div>
+
+          <div class="ts-panel ts-section-gap">
+            <div class="ts-panel-head">
+              <div>
+                <h2 class="ts-panel-title">Detection to Response Pipeline</h2>
+                <p class="ts-panel-desc">End-to-end flow connecting ThreatDNS logs, Threat-Sentinel analysis, and IP-Sentinel policy.</p>
+              </div>
+            </div>
+            <div class="ts-pipeline">
+              <div class="ts-pipe-step">
+                <span class="ts-pipe-num">01</span>
+                <span class="ts-pipe-title">ThreatDNS Collector</span>
+                <span class="ts-pipe-detail">Reads DNS logs and forwards telemetry into windowed DB partitions.</span>
+              </div>
+              <div class="ts-pipe-step">
+                <span class="ts-pipe-num">02</span>
+                <span class="ts-pipe-title">Behavioral &amp; IOC Rules</span>
+                <span class="ts-pipe-detail">Evaluates active rule versions and static/dynamic list matches.</span>
+              </div>
+              <div class="ts-pipe-step">
+                <span class="ts-pipe-num">03</span>
+                <span class="ts-pipe-title">Decay Risk Scoring</span>
+                <span class="ts-pipe-detail">Applies family weights with exponential half-life decay (cap 1000).</span>
+              </div>
+              <div class="ts-pipe-step">
+                <span class="ts-pipe-num">04</span>
+                <span class="ts-pipe-title">Alert &amp; Enrichment</span>
+                <span class="ts-pipe-detail">Emits alerts and correlates ASN, geo, proxy, and reputation intel.</span>
+              </div>
+              <div class="ts-pipe-step">
+                <span class="ts-pipe-num">05</span>
+                <span class="ts-pipe-title">Bounded Response</span>
+                <span class="ts-pipe-detail">Queues idempotent proposals honoring disabled, dry_run, or live mode.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: CLIENTS INVENTORY
+             ================================================================ -->
+        <section id="view-clients" class="ts-view" aria-labelledby="title-clients">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-clients" class="ts-page-title">Client Inventory</h1>
+              <p class="ts-page-subtitle">Cursor-paginated client posture with six inspection tabs: Summary, Risk, Metrics, Alerts, Domains, and Timeline.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-clients-reset">Reset Filters</button>
+            </div>
+          </div>
+
+          <div class="ts-panel">
+            <div class="ts-filter-bar">
+              <div class="ts-field ts-field-grow">
+                <label class="ts-label" for="cl-filter-search">Client IP or hostname</label>
+                <input id="cl-filter-search" class="ts-input ts-input-sm" type="text" placeholder="e.g. 10.20.20.41 or finance" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="cl-filter-band">Risk band</label>
+                <select id="cl-filter-band" class="ts-select ts-select-sm">
+                  <option value="all">All bands</option>
+                  <option value="urgent_review">Urgent review (800+)</option>
+                  <option value="review">Review (600–799)</option>
+                  <option value="high_priority">High priority (400–599)</option>
+                  <option value="alert">Alert (250–399)</option>
+                  <option value="recorded">Recorded (&lt;250)</option>
+                </select>
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="cl-filter-alert">Alert state</label>
+                <select id="cl-filter-alert" class="ts-select ts-select-sm">
+                  <option value="all">All states</option>
+                  <option value="open">Has open alert</option>
+                  <option value="none">No open alert</option>
+                </select>
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="cl-filter-sort">Sort by</label>
+                <select id="cl-filter-sort" class="ts-select ts-select-sm">
+                  <option value="score_desc">Risk score (high–low)</option>
+                  <option value="score_asc">Risk score (low–high)</option>
+                  <option value="queries_desc">Queries (24h)</option>
+                  <option value="last_seen">Most recent</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="cl-chip-bar" class="ts-chip-bar"></div>
+
+            <div class="ts-table-wrap">
+              <table class="ts-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Risk Level</th>
+                    <th class="is-right">Score</th>
+                    <th>Confidence</th>
+                    <th class="is-right">Open Alerts</th>
+                    <th class="is-right">Queries (24h)</th>
+                    <th>Last Seen</th>
+                    <th class="is-right">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="ts-panel-foot">
+              <span id="clients-cursor-info" class="ts-small ts-muted mono">Showing 0 of 0 clients</span>
+              <div class="ts-flex">
+                <button type="button" id="btn-clients-load-more" class="ts-btn ts-btn-sm">Load More</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: QUERY LOG / EVENTS
+             ================================================================ -->
+        <section id="view-queries" class="ts-view" aria-labelledby="title-queries">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-queries" class="ts-page-title">Query Log</h1>
+              <p class="ts-page-subtitle">Filter-bound event search with strict 30-day range validation, cached Prev/Next cursor pages, and CSV export.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-queries-reset">Reset</button>
+              <button type="button" class="ts-btn ts-btn-primary" id="btn-queries-export">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="ts-panel">
+            <div class="ts-filter-bar">
+              <div class="ts-field ts-field-grow">
+                <label class="ts-label" for="ev-filter-domain">Domain</label>
+                <input id="ev-filter-domain" class="ts-input ts-input-sm" type="text" placeholder="Filter by domain substring" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-client">Client IP</label>
+                <input id="ev-filter-client" class="ts-input ts-input-sm mono" type="text" placeholder="10.20.20.41" style="width:140px;" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-type">Type</label>
+                <select id="ev-filter-type" class="ts-select ts-select-sm">
+                  <option value="">All</option>
+                  <option>A</option><option>AAAA</option><option>MX</option><option>TXT</option>
+                  <option>NS</option><option>CNAME</option><option>PTR</option><option>SOA</option>
+                  <option>SRV</option><option>ANY</option>
+                </select>
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-status">Status</label>
+                <select id="ev-filter-status" class="ts-select ts-select-sm">
+                  <option value="">All</option>
+                  <option>NOERROR</option><option>NXDOMAIN</option><option>SERVFAIL</option>
+                  <option>REFUSED</option><option>TIMEOUT</option>
+                </select>
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-risk">Min risk</label>
+                <input id="ev-filter-risk" class="ts-input ts-input-sm mono" type="number" min="0" max="1000" step="50" value="0" style="width:92px;" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-from">From (UTC)</label>
+                <input id="ev-filter-from" class="ts-input ts-input-sm mono" type="date" value="2026-12-01" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-to">To (UTC)</label>
+                <input id="ev-filter-to" class="ts-input ts-input-sm mono" type="date" value="2026-12-18" />
+              </div>
+              <div class="ts-field">
+                <label class="ts-label" for="ev-filter-sort">Sort</label>
+                <select id="ev-filter-sort" class="ts-select ts-select-sm">
+                  <option value="time_desc">Newest first</option>
+                  <option value="time_asc">Oldest first</option>
+                  <option value="risk_desc">Highest risk</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="ev-range-error" class="ts-chip-bar" style="display:none; background:var(--danger-bg); color:var(--danger-ink);"></div>
+            <div id="ev-chip-bar" class="ts-chip-bar"></div>
+
+            <div class="ts-table-wrap">
+              <table class="ts-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Client IP</th>
+                    <th>Domain</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Matched Rule / List</th>
+                    <th class="is-right">Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="events-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="ts-panel-foot">
+              <span id="events-page-info" class="ts-small ts-muted mono">Page 1</span>
+              <div class="ts-flex">
+                <button type="button" id="btn-events-prev" class="ts-btn ts-btn-sm">Previous</button>
+                <button type="button" id="btn-events-next" class="ts-btn ts-btn-sm">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 4: ALERTS & WHITELIST
+             ================================================================ -->
+        <section id="view-alerts" class="ts-view" aria-labelledby="title-alerts">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-alerts" class="ts-page-title">Alerts &amp; Whitelist</h1>
+              <p class="ts-page-subtitle">Triage emitted risk alerts and manage revision-checked suppression entries.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn ts-btn-primary" id="btn-open-whitelist-modal">Add Whitelist Entry</button>
+            </div>
+          </div>
+
+          <div class="ts-tabs" role="tablist">
+            <button type="button" class="ts-tab is-active" data-subtab="alerts-queue" role="tab">Alerts Queue</button>
+            <button type="button" class="ts-tab" data-subtab="whitelist-tab" role="tab">Whitelist Protection</button>
+          </div>
+
+          <div id="subtab-alerts-queue" class="ts-subview is-active">
+            <div class="ts-panel">
+              <div class="ts-filter-bar">
+                <div class="ts-segmented" role="group" aria-label="Filter alerts by state">
+                  <button type="button" class="ts-seg-btn is-active" data-alert-filter="all">All</button>
+                  <button type="button" class="ts-seg-btn" data-alert-filter="open">Open</button>
+                  <button type="button" class="ts-seg-btn" data-alert-filter="closed">Closed</button>
+                </div>
+                <div class="ts-field">
+                  <select id="alert-severity-filter" class="ts-select ts-select-sm">
+                    <option value="all">All severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Client</th>
+                      <th>Alert Title &amp; Rule</th>
+                      <th>Severity</th>
+                      <th>State</th>
+                      <th class="is-right">Score</th>
+                      <th class="is-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alerts-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="subtab-whitelist-tab" class="ts-subview">
+            <div class="ts-notice ts-mb-16">
+              <span>Revoking a whitelist entry requires both an explicit reason and matching <span class="mono">revision</span> to prevent conflicting updates (<span class="mono">409 revision_conflict</span>).</span>
+            </div>
+            <div class="ts-panel">
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Kind</th>
+                      <th>Protected Value</th>
+                      <th>Reason</th>
+                      <th>Expires (UTC)</th>
+                      <th class="is-right">Revision</th>
+                      <th>State</th>
+                      <th class="is-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="whitelist-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 5: DETECTION RULES
+             ================================================================ -->
+        <section id="view-rules" class="ts-view" aria-labelledby="title-rules">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-rules" class="ts-page-title">Detection Rules</h1>
+              <p class="ts-page-subtitle">Versioned detector catalog supporting draft, active, retired, and archived lifecycles, live dry-run simulation, and RE2 pattern checks.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-view-schemas">Detector Schemas</button>
+              <button type="button" class="ts-btn ts-btn-primary" id="btn-new-rule">Create Draft Rule</button>
+            </div>
+          </div>
+
+          <div class="ts-tabs" role="tablist">
+            <button type="button" class="ts-tab is-active" data-subtab="rules-catalog" role="tab">Rule Catalog</button>
+            <button type="button" class="ts-tab" data-subtab="rules-simulate" role="tab">Simulate Window</button>
+            <button type="button" class="ts-tab" data-subtab="rules-pattern" role="tab">RE2 Pattern Engine</button>
+          </div>
+
+          <div id="subtab-rules-catalog" class="ts-subview is-active">
+            <div class="ts-panel">
+              <div class="ts-filter-bar">
+                <div class="ts-segmented" role="group" aria-label="Filter rules by lifecycle status">
+                  <button type="button" class="ts-seg-btn is-active" data-rule-status="all">All</button>
+                  <button type="button" class="ts-seg-btn" data-rule-status="active">Active</button>
+                  <button type="button" class="ts-seg-btn" data-rule-status="draft">Draft</button>
+                  <button type="button" class="ts-seg-btn" data-rule-status="retired">Retired</button>
+                  <button type="button" class="ts-seg-btn" data-rule-status="archived">Archived</button>
+                </div>
+                <div class="ts-field ts-field-grow">
+                  <input id="rule-search" class="ts-input ts-input-sm" type="text" placeholder="Search rule_id or family" />
+                </div>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Rule ID</th>
+                      <th>Family</th>
+                      <th>Window / Cooldown</th>
+                      <th>Severity</th>
+                      <th>Status</th>
+                      <th class="is-right">Version / Rev</th>
+                      <th class="is-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rules-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="subtab-rules-simulate" class="ts-subview">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Dry-Run Rule Simulation</h2>
+                  <p class="ts-panel-desc">Mirrors <span class="mono">POST /api/v1/rules/simulate</span> — evaluates stored window metrics without persisting signals or alerts.</p>
+                </div>
+              </div>
+              <div class="ts-panel-body">
+                <div class="ts-form-grid">
+                  <div class="ts-field">
+                    <label class="ts-label" for="sim-rule-select">Rule version</label>
+                    <select id="sim-rule-select" class="ts-select"></select>
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sim-window-select">Evaluation window</label>
+                    <select id="sim-window-select" class="ts-select">
+                      <option value="1m">1m</option>
+                      <option value="5m" selected>5m</option>
+                      <option value="15m">15m</option>
+                      <option value="1h">1h</option>
+                      <option value="24h">24h</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ts-mt-16 ts-flex">
+                  <button type="button" id="btn-run-sim" class="ts-btn ts-btn-primary">Run Simulation</button>
+                  <span class="ts-small ts-muted">Read-only evaluation over 8 client metric snapshots.</span>
+                </div>
+                <div id="sim-results" class="ts-mt-20"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="subtab-rules-pattern" class="ts-subview">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Bounded RE2 Pattern Validator</h2>
+                  <p class="ts-panel-desc">Enforces <span class="mono">pattern_engine.py</span> guardrails: max 1024 bytes, max 100 alternations, max quantifier bound 1000, no backreferences or lookarounds.</p>
+                </div>
+              </div>
+              <div class="ts-panel-body">
+                <div class="ts-field">
+                  <label class="ts-label" for="re2-pattern-input">Domain pattern</label>
+                  <input id="re2-pattern-input" class="ts-input mono" type="text" value="^[a-z0-9]{16,32}\.(example|biz|net)$" />
+                </div>
+                <div class="ts-flex ts-flex-wrap ts-mt-12">
+                  <button type="button" id="btn-test-re2" class="ts-btn ts-btn-primary">Validate &amp; Match</button>
+                  <button type="button" class="ts-btn ts-btn-sm" data-re2-preset="(?<=foo)bar">Test Lookaround Rejection</button>
+                  <button type="button" class="ts-btn ts-btn-sm" data-re2-preset="([a-z]+)\1">Test Backref Rejection</button>
+                  <button type="button" class="ts-btn ts-btn-sm" data-re2-preset="^(c2|sync|poll)-[a-z0-9.-]+$">Test C2 Prefix</button>
+                </div>
+                <div id="re2-status" class="ts-mt-16"></div>
+                <div id="re2-matches" class="ts-mt-16"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 6: SCORING ENGINE
+             ================================================================ -->
+        <section id="view-scoring" class="ts-view" aria-labelledby="title-scoring">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-scoring" class="ts-page-title">Scoring Engine</h1>
+              <p class="ts-page-subtitle">Configure family weights, half-life decay, ascending risk thresholds, and test the deterministic score calculator live.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-scoring-normalize">Normalize to 1000</button>
+              <button type="button" class="ts-btn" id="btn-scoring-save-draft">Save Draft Revision</button>
+              <button type="button" class="ts-btn ts-btn-primary" id="btn-scoring-activate">Activate Draft</button>
+            </div>
+          </div>
+
+          <div class="ts-grid-weights">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Family Weights &amp; Thresholds</h2>
+                  <p class="ts-panel-desc" id="scoring-active-meta">Active revision scr-002 · v2</p>
+                </div>
+                <span id="scoring-weight-total" class="mono ts-strong">Total: 1000</span>
+              </div>
+              <div class="ts-panel-body">
+                <div id="scoring-weights-editor"></div>
+                <hr class="ts-hr" />
+                <div class="ts-form-grid">
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-half-life">Decay half-life (seconds)</label>
+                    <input id="sc-half-life" class="ts-input mono" type="number" min="60" max="31536000" step="60" />
+                    <span class="ts-hint">Range: 60 to 31,536,000 s (default 3600 s)</span>
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-min-families">Min independent families (high conf.)</label>
+                    <input id="sc-min-families" class="ts-input mono" type="number" min="2" max="7" step="1" />
+                    <span class="ts-hint">Must be ≥ 2</span>
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-th-alert">Alert threshold</label>
+                    <input id="sc-th-alert" class="ts-input mono" type="number" min="1" max="996" />
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-th-high">High priority threshold</label>
+                    <input id="sc-th-high" class="ts-input mono" type="number" min="2" max="997" />
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-th-review">Review threshold</label>
+                    <input id="sc-th-review" class="ts-input mono" type="number" min="3" max="998" />
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="sc-th-urgent">Urgent review threshold</label>
+                    <input id="sc-th-urgent" class="ts-input mono" type="number" min="4" max="1000" />
+                  </div>
+                </div>
+                <div id="scoring-validation-msg" class="ts-mt-12"></div>
+              </div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Deterministic Score Calculator</h2>
+                  <p class="ts-panel-desc">Mirrors <span class="mono">calculate_score()</span>: <span class="mono">strength × weight × 2^(-age/half_life)</span>, capped at 1000.</p>
+                </div>
+              </div>
+              <div class="ts-panel-body">
+                <div id="calc-output" class="ts-mb-16"></div>
+                <hr class="ts-hr" />
+                <div class="ts-flex-between ts-mb-12">
+                  <span class="ts-strong ts-small">Signal Inputs</span>
+                  <button type="button" id="btn-calc-add-signal" class="ts-btn ts-btn-sm">Add Signal</button>
+                </div>
+                <div id="calc-signals-list" class="ts-bar-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ts-grid-2 ts-section-gap">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Client Score Impact Preview</h2>
+                  <p class="ts-panel-desc">Compares active revision scores against current editor values.</p>
+                </div>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th class="is-right">Active</th>
+                      <th class="is-right">Draft Preview</th>
+                      <th class="is-right">Delta</th>
+                      <th>Band</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scoring-impact-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Revision History</h2>
+                  <p class="ts-panel-desc">Immutable <span class="mono">ConfigRevision</span> entries with SHA-256 content hashes.</p>
+                </div>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Revision</th>
+                      <th>Status</th>
+                      <th>Content Hash</th>
+                      <th class="is-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scoring-revisions-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 7: LISTS & DYNAMIC LISTS
+             ================================================================ -->
+        <section id="view-lists" class="ts-view" aria-labelledby="title-lists">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-lists" class="ts-page-title">Managed Lists &amp; Dynamic Lists</h1>
+              <p class="ts-page-subtitle">Manage static IOC indicator lists, read-only bundled feeds, predicate-based dynamic lists, and atomic bulk imports.</p>
+            </div>
+            <div class="ts-page-actions">
+              <button type="button" class="ts-btn" id="btn-export-all-lists">Export All JSON</button>
+              <button type="button" class="ts-btn ts-btn-primary" id="btn-new-static-list">Create List</button>
+            </div>
+          </div>
+
+          <div class="ts-tabs" role="tablist">
+            <button type="button" class="ts-tab is-active" data-subtab="lists-static" role="tab">Static Managed Lists</button>
+            <button type="button" class="ts-tab" data-subtab="lists-dynamic" role="tab">Dynamic Client Lists</button>
+            <button type="button" class="ts-tab" data-subtab="lists-import" role="tab">Bulk Import Preview</button>
+          </div>
+
+          <!-- Static Lists -->
+          <div id="subtab-lists-static" class="ts-subview is-active">
+            <div class="ts-grid-sidebar-split">
+              <div class="ts-panel">
+                <div class="ts-panel-head">
+                  <div>
+                    <h2 class="ts-panel-title">Lists</h2>
+                    <p class="ts-panel-desc">Bundled FireHOL and Spamhaus feeds are read-only.</p>
+                  </div>
+                </div>
+                <div id="static-lists-container" class="ts-row-list"></div>
+              </div>
+
+              <div class="ts-panel" id="static-list-detail-panel">
+                <div class="ts-panel-body" id="static-list-detail"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Lists -->
+          <div id="subtab-lists-dynamic" class="ts-subview">
+            <div class="ts-grid-sidebar-split">
+              <div class="ts-panel">
+                <div class="ts-panel-head">
+                  <div>
+                    <h2 class="ts-panel-title">Dynamic Definitions</h2>
+                    <p class="ts-panel-desc">Composed with <span class="mono">all</span> (AND) or <span class="mono">any</span> (OR) — max 20 predicates, 7-day lookback.</p>
+                  </div>
+                  <button type="button" class="ts-btn ts-btn-sm" id="btn-new-dynamic-list">New Dynamic</button>
+                </div>
+                <div id="dynamic-lists-container" class="ts-row-list"></div>
+              </div>
+
+              <div class="ts-panel">
+                <div class="ts-panel-body" id="dynamic-list-detail"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Import Preview -->
+          <div id="subtab-lists-import" class="ts-subview">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Import Preview &amp; Atomic Commit</h2>
+                  <p class="ts-panel-desc">Mirrors <span class="mono">/import/preview</span> and <span class="mono">/import/commit</span> — deduplicates first-seen values and never partially activates malformed rows.</p>
+                </div>
+              </div>
+              <div class="ts-panel-body">
+                <div class="ts-form-grid">
+                  <div class="ts-field">
+                    <label class="ts-label" for="imp-target-list">Target managed list</label>
+                    <select id="imp-target-list" class="ts-select"></select>
+                  </div>
+                  <div class="ts-field">
+                    <label class="ts-label" for="imp-format">Format hint</label>
+                    <select id="imp-format" class="ts-select">
+                      <option value="auto">Auto detect</option>
+                      <option value="text">Plain text (one per line)</option>
+                      <option value="csv">CSV (first column)</option>
+                      <option value="json">JSON array</option>
+                    </select>
+                  </div>
+                  <div class="ts-field ts-form-span-2">
+                    <label class="ts-label" for="imp-payload">Indicators payload (IPv4, IPv6, CIDR, Domain, URL, SHA256/SHA1/MD5)</label>
+                    <textarea id="imp-payload" class="ts-textarea mono" rows="6" placeholder="bad-domain.example&#10;198.51.100.20&#10;203.0.113.0/24">bad-callback.example
+198.51.100.20
+bad-callback.example
+*.exfil.example
+https://drop.example/payload.bin
+not a valid indicator!
+d41d8cd98f00b204e9800998ecf8427e</textarea>
+                  </div>
+                </div>
+                <div class="ts-flex ts-mt-16">
+                  <button type="button" id="btn-imp-preview" class="ts-btn">Preview Parse</button>
+                  <button type="button" id="btn-imp-commit" class="ts-btn ts-btn-primary" disabled>Commit Valid Indicators</button>
+                </div>
+                <div id="imp-preview-result" class="ts-mt-20"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 8: RESPONSE ACTIONS
+             ================================================================ -->
+        <section id="view-responses" class="ts-view" aria-labelledby="title-responses">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-responses" class="ts-page-title">Response Actions</h1>
+              <p class="ts-page-subtitle">Lease-based dispatch worker, client DNS restriction policies, and deterministic failure simulator.</p>
+            </div>
+            <div class="ts-page-actions">
+              <div class="ts-segmented" role="group" aria-label="Response worker mode">
+                <button type="button" class="ts-seg-btn is-active" data-resp-mode="disabled">disabled</button>
+                <button type="button" class="ts-seg-btn" data-resp-mode="dry_run">dry_run</button>
+                <button type="button" class="ts-seg-btn" data-resp-mode="live">live</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="response-mode-banner" class="ts-notice ts-mb-16"></div>
+
+          <div class="ts-panel">
+            <div class="ts-panel-head">
+              <div>
+                <h2 class="ts-panel-title">Action Queue</h2>
+                <p class="ts-panel-desc">Lease TTL 30s · max 3 dispatch attempts · max 3 rollback attempts · idempotency-key protected.</p>
+              </div>
+              <div class="ts-flex ts-flex-wrap">
+                <select id="resp-sim-outcome" class="ts-select ts-select-sm" style="width:220px;">
+                  <option value="SUCCESS">Simulator: SUCCESS</option>
+                  <option value="REFUSAL">Simulator: REFUSAL</option>
+                  <option value="TIMEOUT_BEFORE_DISPATCH">Simulator: TIMEOUT_BEFORE_DISPATCH</option>
+                  <option value="OUT_OF_BAND_CONFLICT">Simulator: OUT_OF_BAND_CONFLICT</option>
+                  <option value="BUDGET_EXHAUSTED">Simulator: BUDGET_EXHAUSTED</option>
+                </select>
+                <button type="button" id="btn-resp-simulate" class="ts-btn ts-btn-primary ts-btn-sm">Queue Proposal</button>
+              </div>
+            </div>
+            <div class="ts-table-wrap">
+              <table class="ts-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Policy</th>
+                    <th>Action / Target</th>
+                    <th>Idempotency Key</th>
+                    <th>State</th>
+                    <th class="is-right">Attempts</th>
+                    <th class="is-right">Controls</th>
+                  </tr>
+                </thead>
+                <tbody id="responses-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 9: IP-SENTINEL ENRICHMENT, CLASSIFICATIONS & OPS
+             ================================================================ -->
+        <section id="view-sentinel" class="ts-view" aria-labelledby="title-sentinel">
+          <div class="ts-page-head">
+            <div>
+              <h1 id="title-sentinel" class="ts-page-title">IP-Sentinel Inspector</h1>
+              <p class="ts-page-subtitle">Read-only ASN/geo/proxy/reputation lookup, bulk batch query, manual overrides, policy lifecycle, backups, and audit history.</p>
+            </div>
+          </div>
+
+          <div class="ts-tabs" role="tablist">
+            <button type="button" class="ts-tab is-active" data-subtab="sent-lookup" role="tab">Single Lookup</button>
+            <button type="button" class="ts-tab" data-subtab="sent-batch" role="tab">Batch Lookup</button>
+            <button type="button" class="ts-tab" data-subtab="sent-class" role="tab">Manual Classifications</button>
+            <button type="button" class="ts-tab" data-subtab="sent-policy" role="tab">Policy &amp; Backups</button>
+            <button type="button" class="ts-tab" data-subtab="sent-history" role="tab">Audit History</button>
+          </div>
+
+          <!-- Single Lookup -->
+          <div id="subtab-sent-lookup" class="ts-subview is-active">
+            <div class="ts-panel">
+              <div class="ts-panel-body">
+                <div class="ts-flex ts-flex-wrap">
+                  <div class="ts-field ts-field-grow">
+                    <label class="ts-label" for="lookup-input">IPv4, IPv6, or domain</label>
+                    <input id="lookup-input" class="ts-input mono" type="text" value="185.220.101.1" placeholder="e.g. 8.8.8.8 or 185.220.101.1" />
+                  </div>
+                  <div class="ts-field" style="align-self:flex-end;">
+                    <button type="button" id="btn-run-lookup" class="ts-btn ts-btn-primary">Inspect</button>
+                  </div>
+                </div>
+                <div class="ts-flex ts-flex-wrap ts-mt-12">
+                  <span class="ts-small ts-muted">Samples:</span>
+                  <button type="button" class="ts-btn ts-btn-sm mono" data-lookup-sample="185.220.101.1">185.220.101.1</button>
+                  <button type="button" class="ts-btn ts-btn-sm mono" data-lookup-sample="194.26.135.42">194.26.135.42</button>
+                  <button type="button" class="ts-btn ts-btn-sm mono" data-lookup-sample="8.8.8.8">8.8.8.8</button>
+                  <button type="button" class="ts-btn ts-btn-sm mono" data-lookup-sample="198.51.100.44">198.51.100.44</button>
+                  <button type="button" class="ts-btn ts-btn-sm mono" data-lookup-sample="10.20.20.41">10.20.20.41</button>
+                </div>
+                <div id="lookup-result" class="ts-mt-20"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Batch Lookup -->
+          <div id="subtab-sent-batch" class="ts-subview">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Bulk Enrichment (<span class="mono">POST /batch</span>)</h2>
+                  <p class="ts-panel-desc">Supports up to 500 IPs per call; malformed inputs return cleanly inside the <span class="mono">errors[]</span> array.</p>
+                </div>
+              </div>
+              <div class="ts-panel-body">
+                <textarea id="batch-input" class="ts-textarea mono" rows="4">8.8.8.8
+185.220.101.1
+194.26.135.42
+10.20.20.41
+not-an-ip</textarea>
+                <div class="ts-mt-12">
+                  <button type="button" id="btn-run-batch" class="ts-btn ts-btn-primary">Run Batch Lookup</button>
+                </div>
+                <div id="batch-result" class="ts-mt-20"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual Classifications -->
+          <div id="subtab-sent-class" class="ts-subview">
+            <div class="ts-notice ts-mb-16">
+              <span>Precedence rule: manual classification overrides automatic decision flags while preserving all automatic evidence in <span class="mono">EvaluateFull()</span>.</span>
+            </div>
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Manual Overrides (<span class="mono">classifications/manual.json</span>)</h2>
+                </div>
+                <button type="button" id="btn-add-class" class="ts-btn ts-btn-primary ts-btn-sm">Set Override</button>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Indicator</th>
+                      <th>Type</th>
+                      <th>Classification</th>
+                      <th>Severity</th>
+                      <th>Comment</th>
+                      <th>Actor</th>
+                      <th class="is-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="class-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy & Backups -->
+          <div id="subtab-sent-policy" class="ts-subview">
+            <div class="ts-grid-2">
+              <div class="ts-panel">
+                <div class="ts-panel-head">
+                  <div>
+                    <h2 class="ts-panel-title">Policy Snapshot Lifecycle</h2>
+                    <p class="ts-panel-desc">Atomic swap preserves <span class="mono">prev-active.json</span> and archives immutable snapshots.</p>
+                  </div>
+                </div>
+                <div class="ts-panel-body">
+                  <dl class="ts-kv-grid" id="policy-status-kv"></dl>
+                  <div class="ts-flex ts-flex-wrap ts-mt-20">
+                    <button type="button" id="btn-pol-validate" class="ts-btn">Validate Draft</button>
+                    <button type="button" id="btn-pol-activate" class="ts-btn ts-btn-primary">Activate Draft</button>
+                    <button type="button" id="btn-pol-rollback" class="ts-btn ts-btn-danger">Rollback</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ts-panel">
+                <div class="ts-panel-head">
+                  <div>
+                    <h2 class="ts-panel-title">Recovery Backups</h2>
+                    <p class="ts-panel-desc">Manifest-verified ZIP backups; pruning is strictly operator-invoked.</p>
+                  </div>
+                  <div class="ts-flex">
+                    <button type="button" id="btn-backup-prune" class="ts-btn ts-btn-sm">Prune (Keep 2)</button>
+                    <button type="button" id="btn-backup-create" class="ts-btn ts-btn-primary ts-btn-sm">Create Backup</button>
+                  </div>
+                </div>
+                <div class="ts-table-wrap">
+                  <table class="ts-table">
+                    <thead>
+                      <tr>
+                        <th>Archive Name</th>
+                        <th class="is-right">Size</th>
+                        <th class="is-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="backups-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit History -->
+          <div id="subtab-sent-history" class="ts-subview">
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <div>
+                  <h2 class="ts-panel-title">Durable Audit Log (<span class="mono">history/events.jsonl</span>)</h2>
+                  <p class="ts-panel-desc">Append-only fsync-before-return event stream across activations, rollbacks, and evaluations.</p>
+                </div>
+              </div>
+              <div class="ts-table-wrap">
+                <table class="ts-table">
+                  <thead>
+                    <tr>
+                      <th>Event ID</th>
+                      <th>Type</th>
+                      <th>Actor</th>
+                      <th>Summary</th>
+                      <th>Timestamp (UTC)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="ts-footer">
+        <span>Threat-Sentinel Console · Pure HTML, CSS &amp; Vanilla JS Reference</span>
+        <span>Light theme · Zero external UI libraries</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer (reused for Client 6-Tab Detail, Event Detail, Rule History, API Reference) -->
+  <div id="ts-drawer-backdrop" class="ts-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="ts-drawer" class="ts-drawer" role="dialog" aria-modal="true" aria-labelledby="ts-drawer-title">
+    <div class="ts-drawer-head">
+      <div>
+        <h2 id="ts-drawer-title" class="ts-drawer-title">Details</h2>
+        <p id="ts-drawer-sub" class="ts-drawer-sub"></p>
+      </div>
+      <button type="button" id="ts-drawer-close" class="ts-btn ts-btn-sm" aria-label="Close panel">Close</button>
+    </div>
+    <div id="ts-drawer-body" class="ts-drawer-body"></div>
+    <div id="ts-drawer-foot" class="ts-drawer-foot"></div>
+  </aside>
+
+  <!-- Centered Modal (Create Rule, Add Whitelist, Revoke Whitelist, Create List, Set Classification) -->
+  <div id="ts-modal-backdrop" class="ts-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ts-modal-title">
+    <div class="ts-modal">
+      <div class="ts-modal-head">
+        <h2 id="ts-modal-title" class="ts-modal-title">Modal</h2>
+        <button type="button" id="ts-modal-close" class="ts-btn ts-btn-sm" aria-label="Close modal">Close</button>
+      </div>
+      <div id="ts-modal-body" class="ts-modal-body"></div>
+      <div id="ts-modal-foot" class="ts-modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="ts-toasts" class="ts-toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Pure Vanilla Scripts (no bundler required) -->
+  <script src="/sentinel-data.js" defer></script>
+  <script src="/sentinel.js" defer></script>
+</body>
+</html>
